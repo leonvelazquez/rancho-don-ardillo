@@ -31,7 +31,7 @@
       cross: 'El Ausente × Tanqueray Gin',
       lineTags: ['tanqueray-gin'],
       lineLabel: 'Línea Tanqueray Gin',
-      availability: 'Líneas de ganado · Mejor caballo de México 2022 · Semen congelado disponible',
+      availability: 'Líneas de ganado · Semen congelado disponible',
       waText: 'Hola Rancho Don Ardillo, quiero informes de maquila o dosis de SB Conejo Expréss.'
     },
     {

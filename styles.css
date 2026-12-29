@@ -1256,3 +1256,11 @@ li {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Móvil: filtros sin cortes, buscador a lo ancho y ligas del pie tocables */
+@media (max-width: 768px) {
+  .controls-row .segmented { flex-wrap: wrap; max-width: 100%; }
+  .controls-row > div:not(.segmented),
+  .search-input { width: 100%; }
+  .site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+}
