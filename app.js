@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Rancho Don Ardillo — Interactividad del Prototipo MVP v1
-   Sin dependencias externas. Respeta WCAG 2.2 AA y validación onBlur.
+   Rancho Don Ardillo | Interactividad del Prototipo MVP v3
+   Sin dependencias externas. Controles segmentados, header scroll state,
+   fachadas YouTube click-to-play y validación onBlur.
    ========================================================================== */
 
 (function () {
@@ -17,36 +18,32 @@
       name: 'IM Renato Dun It',
       cross: 'Jose Osage × Hollywood Dun It',
       lineTags: ['hollywood-dun-it'],
-      lineLabel: 'Hollywood Dun It',
-      availability: 'Por confirmar disponibilidad y dosis',
-      season: 'Temporada reproductiva marzo',
+      lineLabel: 'Línea Hollywood Dun It',
+      availability: 'Marzo · Por confirmar disponibilidad y dosis',
       waText: 'Hola Rancho Don Ardillo, quiero informes de maquila o disponibilidad de IM Renato Dun It.'
     },
     {
       name: 'RSC Poco Casino',
       cross: 'CJ Sugar × My Blue Wagon',
       lineTags: ['cj-sugar'],
-      lineLabel: 'CJ Sugar',
-      availability: 'Por confirmar disponibilidad y dosis',
-      season: 'Temporada reproductiva marzo',
+      lineLabel: 'Línea CJ Sugar',
+      availability: 'Marzo · Por confirmar disponibilidad y dosis',
       waText: 'Hola Rancho Don Ardillo, quiero informes de maquila o disponibilidad de RSC Poco Casino.'
     },
     {
       name: 'SB Conejo Expréss',
       cross: 'El Ausente × Tanqueray Gin',
       lineTags: ['tanqueray-gin'],
-      lineLabel: 'Tanqueray Gin',
-      availability: 'Por confirmar disponibilidad y dosis',
-      season: 'Temporada reproductiva marzo',
+      lineLabel: 'Línea Tanqueray Gin',
+      availability: 'Marzo · Por confirmar disponibilidad y dosis',
       waText: 'Hola Rancho Don Ardillo, quiero informes de maquila o disponibilidad de SB Conejo Expréss.'
     },
     {
       name: 'IM Peter Pan',
       cross: 'CJ Sugar × Shining Spark',
       lineTags: ['cj-sugar'],
-      lineLabel: 'CJ Sugar',
-      availability: 'Por confirmar disponibilidad y dosis',
-      season: 'Temporada reproductiva marzo',
+      lineLabel: 'Línea CJ Sugar',
+      availability: 'Marzo · Por confirmar disponibilidad y dosis',
       waText: 'Hola Rancho Don Ardillo, quiero informes de maquila o disponibilidad de IM Peter Pan.'
     }
   ];
@@ -55,49 +52,49 @@
     {
       name: 'Inseminación artificial',
       mode: 'centro',
-      modeLabel: 'En centro',
+      modeLabel: 'En el centro',
       detail: 'Servicio clínico con seguimiento folicular para programar el momento óptimo.',
-      logistics: 'Atención en región Guanajuato / Jalisco (confirmar agenda).'
+      logistics: 'Atención en Guanajuato y Jalisco con cita previa.'
     },
     {
       name: 'Transferencia de embriones',
       mode: 'centro',
-      modeLabel: 'En centro',
+      modeLabel: 'En el centro',
       detail: 'Programa reproductivo para aprovechar yeguas donadoras en temporada.',
       logistics: 'Coordinación previa de calendario y receptoras.'
     },
     {
       name: 'Congelado de semen equino',
       mode: 'centro',
-      modeLabel: 'En centro',
+      modeLabel: 'En el centro',
       detail: 'Colecta, evaluación computarizada iSperm y criopreservación a -196 °C.',
-      logistics: 'Programación de sesiones en el centro reproductivo.'
+      logistics: 'Programación de sesiones en laboratorio.'
     },
     {
       name: 'Diagnóstico de gestación',
       mode: 'centro',
-      modeLabel: 'En centro',
-      detail: 'Evaluación ecográfica (ultrasonido folicular, barrido uterino y revisión).',
+      modeLabel: 'En el centro',
+      detail: 'Evaluación ecográfica con ultrasonido folicular y barrido uterino.',
       logistics: 'Seguimiento clínico por cita.'
     },
     {
       name: 'Almacenaje de semen',
       mode: 'centro',
-      modeLabel: 'En centro',
+      modeLabel: 'En el centro',
       detail: 'Resguardo criogénico continuo de dosis congeladas en laboratorio.',
       logistics: 'Confirmar capacidad y plan de almacenaje.'
     },
     {
       name: 'Envíos de semen',
       mode: 'envio',
-      modeLabel: 'Envío en termo',
+      modeLabel: 'Envío en termo criogénico',
       detail: 'Despacho de dosis congeladas en termo criogénico.',
       logistics: 'Confirmar cobertura por estado y logística de envío.'
     },
     {
       name: 'Trabajo con sementales',
       mode: 'centro',
-      modeLabel: 'En centro',
+      modeLabel: 'En el centro',
       detail: 'Manejo y preparación reproductiva de sementales en temporada.',
       logistics: 'Evaluación y calendario directo por WhatsApp.'
     }
@@ -117,6 +114,23 @@
         "'": '&#39;'
       })[ch];
     });
+  }
+
+  /* ---------- Header flotante: cambio de logo blanco -> rojo al hacer scroll ---------- */
+  const header = document.getElementById('site-header');
+  const sentinel = document.querySelector('.hero-sentinel');
+
+  if (header && sentinel && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        header.classList.toggle('is-scrolled', !entry.isIntersecting);
+      });
+    }, { threshold: 0 });
+    observer.observe(sentinel);
+  } else if (header) {
+    window.addEventListener('scroll', function () {
+      header.classList.toggle('is-scrolled', window.scrollY > 72);
+    }, { passive: true });
   }
 
   /* ---------- Navegación móvil ---------- */
@@ -166,16 +180,13 @@
         '<tr>' +
           '<td data-label="Semental">' +
             '<span class="entity-name">' + escapeHtml(s.name) + '</span>' +
-            '<span class="entity-tag">' + escapeHtml(s.lineLabel) + '</span>' +
+            '<span class="entity-sub">' + escapeHtml(s.lineLabel) + '</span>' +
           '</td>' +
           '<td data-label="Cruce confirmado">' + escapeHtml(s.cross) + '</td>' +
-          '<td data-label="Temporada / Estado">' +
-            '<strong>' + escapeHtml(s.season) + '</strong><br>' +
-            '<span>' + escapeHtml(s.availability) + '</span>' +
-          '</td>' +
-          '<td data-label="Acción">' +
-            '<a class="btn btn-primary btn-sm" href="' + waUrl(s.waText) + '" target="_blank" rel="noopener noreferrer">' +
-              'Consultar semental' +
+          '<td data-label="Temporada y disponibilidad">' + escapeHtml(s.availability) + '</td>' +
+          '<td data-label="Contacto">' +
+            '<a class="action-link" href="' + waUrl(s.waText) + '" target="_blank" rel="noopener noreferrer">' +
+              'Consultar →' +
             '</a>' +
           '</td>' +
         '</tr>'
@@ -187,7 +198,7 @@
     btn.addEventListener('click', function () {
       activeLineFilter = btn.getAttribute('data-stallion-filter') || 'todos';
       stallionFilterBtns.forEach(function (b) {
-        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
       });
       renderStallions();
     });
@@ -212,18 +223,17 @@
 
     serviceBody.innerHTML = filtered.map(function (svc) {
       const msg = 'Hola Rancho Don Ardillo, quiero informes sobre ' + svc.name + ' en el Centro de Reproducción Equina.';
-      const tagClass = svc.mode === 'envio' ? 'entity-tag copper' : 'entity-tag';
       return (
         '<tr>' +
           '<td data-label="Servicio">' +
             '<span class="entity-name">' + escapeHtml(svc.name) + '</span>' +
-            '<span class="' + tagClass + '">' + escapeHtml(svc.modeLabel) + '</span>' +
+            '<span class="entity-sub">' + escapeHtml(svc.modeLabel) + '</span>' +
           '</td>' +
           '<td data-label="Qué incluye">' + escapeHtml(svc.detail) + '</td>' +
-          '<td data-label="Logística / Cotización">' + escapeHtml(svc.logistics) + '</td>' +
-          '<td data-label="Acción">' +
-            '<a class="btn btn-secondary btn-sm" href="' + waUrl(msg) + '" target="_blank" rel="noopener noreferrer">' +
-              'Cotizar por WhatsApp' +
+          '<td data-label="Logística y cotización">' + escapeHtml(svc.logistics) + '</td>' +
+          '<td data-label="Contacto">' +
+            '<a class="action-link" href="' + waUrl(msg) + '" target="_blank" rel="noopener noreferrer">' +
+              'Cotizar →' +
             '</a>' +
           '</td>' +
         '</tr>'
@@ -235,7 +245,7 @@
     btn.addEventListener('click', function () {
       activeServiceMode = btn.getAttribute('data-service-filter') || 'todos';
       serviceFilterBtns.forEach(function (b) {
-        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
       });
       renderServices();
     });
@@ -243,7 +253,7 @@
 
   renderServices();
 
-  /* ---------- Fachadas click-to-play de YouTube (cero peso inicial) ---------- */
+  /* ---------- Fachadas click-to-play de YouTube ---------- */
   document.querySelectorAll('[data-yt-id]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const ytId = btn.getAttribute('data-yt-id');
@@ -318,7 +328,6 @@
     form.addEventListener('submit', function (event) {
       event.preventDefault();
 
-      // Honeypot
       if (form.elements.empresa_web && form.elements.empresa_web.value.trim() !== '') {
         return;
       }
@@ -348,11 +357,10 @@
       if (submitBtn) submitBtn.disabled = true;
 
       if (!CONFIG.formEndpoint) {
-        // Modo prototipo local sin webhook conectado aún
         showStatus(
           'ok',
-          '<strong>Validación lista (modo prototipo).</strong> Al publicar, este formulario enviará tus datos directo al CRM y creará un borrador de respuesta. ' +
-          'Mientras tanto puedes escribir directo por <a href="' + waUrl('Hola Rancho Don Ardillo, soy ' + payload.nombre + '. ' + payload.mensaje) + '" target="_blank" rel="noopener noreferrer">WhatsApp</a>.'
+          '<strong>Validación lista (modo revisión).</strong> Al publicar, este formulario enviará tus datos al CRM y creará un borrador de respuesta. ' +
+          'También puedes escribir directo por <a href="' + waUrl('Hola Rancho Don Ardillo, soy ' + payload.nombre + '. ' + payload.mensaje) + '" target="_blank" rel="noopener noreferrer">WhatsApp</a>.'
         );
         if (submitBtn) submitBtn.disabled = false;
         return;
@@ -366,7 +374,7 @@
         .then(function (res) { return res.json(); })
         .then(function (data) {
           if (data && data.ok) {
-            showStatus('ok', '<strong>¡Listo!</strong> Registramos tu consulta (folio ' + escapeHtml(data.folio || '') + '). Te responderemos en menos de 24 h hábiles.');
+            showStatus('ok', '<strong>Listo.</strong> Registramos tu consulta (folio ' + escapeHtml(data.folio || '') + '). Te responderemos en menos de 24 h hábiles.');
             form.reset();
           } else {
             showStatus('error', 'No pudimos registrar la consulta. Escríbenos directo por WhatsApp al +52 477 266 5161.');
