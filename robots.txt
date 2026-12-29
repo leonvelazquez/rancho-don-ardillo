@@ -16,4 +16,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://ranchodonardillo.com/sitemap.xml
+Sitemap: https://ranchodonardillo.mx/sitemap.xml

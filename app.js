@@ -15,7 +15,7 @@
       cross: 'Jose Osage × Hollywood Dun It',
       lineTags: ['hollywood-dun-it'],
       lineLabel: 'Línea Hollywood Dun It',
-      availability: 'Temporada marzo · Dosis congeladas (-196 °C) y maquila',
+      availability: 'Cala de caballo y rodeo · Semen congelado disponible',
       waText: 'Hola Rancho Don Ardillo, quiero informes de maquila o dosis de IM Renato Dun It.'
     },
     {
@@ -23,7 +23,7 @@
       cross: 'CJ Sugar × My Blue Wagon',
       lineTags: ['cj-sugar'],
       lineLabel: 'Línea CJ Sugar',
-      availability: 'Temporada marzo · Agenda abierta y consulta de dosis',
+      availability: 'Líneas de rienda · Semen congelado disponible',
       waText: 'Hola Rancho Don Ardillo, quiero informes de maquila o dosis de RSC Poco Casino.'
     },
     {
@@ -31,7 +31,7 @@
       cross: 'El Ausente × Tanqueray Gin',
       lineTags: ['tanqueray-gin'],
       lineLabel: 'Línea Tanqueray Gin',
-      availability: 'Temporada marzo · Agenda abierta y consulta de dosis',
+      availability: 'Líneas de ganado · Mejor caballo de México 2022 · Semen congelado disponible',
       waText: 'Hola Rancho Don Ardillo, quiero informes de maquila o dosis de SB Conejo Expréss.'
     },
     {
@@ -39,7 +39,7 @@
       cross: 'CJ Sugar × Shining Spark',
       lineTags: ['cj-sugar'],
       lineLabel: 'Línea CJ Sugar',
-      availability: 'Temporada marzo · Enfoque trabajo, lazo doble y ganado',
+      availability: 'Líneas de rienda · Destacado en lazo doble y ranch sporting · Semen congelado disponible',
       waText: 'Hola Rancho Don Ardillo, quiero informes de maquila o dosis de IM Peter Pan.'
     }
   ];
@@ -179,7 +179,7 @@
             '<span class="entity-sub">' + escapeHtml(s.lineLabel) + '</span>' +
           '</td>' +
           '<td data-label="Cruce confirmado">' + escapeHtml(s.cross) + '</td>' +
-          '<td data-label="Temporada y enfoque">' + escapeHtml(s.availability) + '</td>' +
+          '<td data-label="Disciplina y estatus">' + escapeHtml(s.availability) + '</td>' +
           '<td data-label="Contacto">' +
             '<a class="action-link" href="' + waUrl(s.waText) + '" target="_blank" rel="noopener noreferrer">' +
               'Consultar →' +
