@@ -832,12 +832,23 @@ li {
   margin-bottom: 20px;
 }
 
-.field label {
+.field label,
+.field-label {
   display: block;
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--color-ink);
   margin-bottom: 6px;
+}
+
+.wa-segmented {
+  display: flex;
+  width: 100%;
+}
+
+.wa-segmented button {
+  flex: 1 1 auto;
+  padding-inline: 10px;
 }
 
 .field input,
