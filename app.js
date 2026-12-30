@@ -50,7 +50,7 @@
     {
       name: 'IM Peter Pan',
       cross: 'WCR Poco Bar Wimp EE × SB Smokin Shiners',
-      lineTags: ['cj-sugar'],
+      lineTags: ['cj-sugar', 'shining-spark'],
       subtitle: 'Registro AQHA 5961858 · Bay 2019 · Líneas CJ Sugar y Shining Spark',
       availability: 'Líneas de rienda, destacado en lazo doble y Ranch Sorting. Semen congelado disponible.',
       photo: 'assets/semental-im-peter-pan.webp?v=8',
@@ -197,12 +197,12 @@
     if (stallionEmpty) stallionEmpty.hidden = true;
     stallionGrid.innerHTML = filtered.map(function (s) {
       const aqhaBtn = s.aqhaSrc
-        ? '<button type="button" class="action-link action-link-muted" data-aqha-src="' + escapeHtml(s.aqhaSrc) + '" data-aqha-title="' + escapeHtml(s.aqhaTitle) + '">Ver registro AQHA</button>'
+        ? '<a class="action-link action-link-muted" href="' + escapeHtml(s.aqhaSrc) + '" target="_blank" rel="noopener noreferrer" data-aqha-src="' + escapeHtml(s.aqhaSrc) + '" data-aqha-title="' + escapeHtml(s.aqhaTitle) + '">Ver registro AQHA</a>'
         : '';
       return (
         '<article class="stallion-item">' +
           '<div class="editorial-frame ratio-landscape">' +
-            '<img src="' + escapeHtml(s.photo) + '" alt="' + escapeHtml(s.alt) + '" width="960" height="720" loading="lazy">' +
+            '<img src="' + escapeHtml(s.photo) + '" alt="' + escapeHtml(s.alt) + '" width="960" height="720" loading="lazy" decoding="async">' +
           '</div>' +
           '<div class="stallion-body">' +
             '<h3 class="entity-name">' + escapeHtml(s.name) + '</h3>' +
@@ -213,7 +213,7 @@
             '</dl>' +
             '<div class="stallion-actions">' +
               aqhaBtn +
-              '<a class="action-link" href="' + waUrl(s.waText) + '" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp →</a>' +
+              '<a class="action-link" href="' + waUrl(s.waText) + '" target="_blank" rel="noopener noreferrer" data-wa-intent="maquila" data-wa-item="' + escapeHtml(s.name) + '">Consultar por WhatsApp →</a>' +
             '</div>' +
           '</div>' +
         '</article>'
@@ -236,8 +236,6 @@
     stallionSearch.addEventListener('input', renderStallions);
   }
 
-  renderStallions();
-
   /* ---------- Visor accesible de Registro AQHA (<dialog>) ---------- */
   const aqhaDialog = document.getElementById('aqha-dialog');
   const aqhaDialogTitle = document.getElementById('aqha-dialog-title');
@@ -251,6 +249,7 @@
       const src = trigger.getAttribute('data-aqha-src');
       const title = trigger.getAttribute('data-aqha-title') || 'Registro AQHA';
       if (!src) return;
+      ev.preventDefault();
       if (aqhaDialogTitle) aqhaDialogTitle.textContent = title;
       aqhaDialogImg.src = src;
       aqhaDialogImg.alt = title + ' (propietario y domicilios reservados por privacidad)';
@@ -303,7 +302,7 @@
           '<td data-label="Qué incluye">' + escapeHtml(svc.detail) + '</td>' +
           '<td data-label="Logística y cotización">' + escapeHtml(svc.logistics) + '</td>' +
           '<td data-label="Contacto">' +
-            '<a class="action-link" href="' + waUrl(msg) + '" target="_blank" rel="noopener noreferrer">' +
+            '<a class="action-link" href="' + waUrl(msg) + '" target="_blank" rel="noopener noreferrer" data-wa-intent="centro" data-wa-item="' + escapeHtml(svc.name) + '">' +
               'Cotizar →' +
             '</a>' +
           '</td>' +
@@ -322,8 +321,6 @@
       renderServices();
     });
   });
-
-  renderServices();
 
   /* ---------- Fachadas click-to-play de YouTube ---------- */
   document.querySelectorAll('[data-yt-id]').forEach(function (btn) {
@@ -390,23 +387,26 @@
     if (!link) return;
     const section = link.closest('section, header, footer');
     const sectionId = (section && section.id) ? section.id : (section ? section.tagName.toLowerCase() : 'page');
-    let intent = 'general';
+    let intent = link.getAttribute('data-wa-intent') || '';
     if (link.id === 'wa-builder-cta') {
       intent = activeTopic;
-    } else if (sectionId === 'potros') {
-      intent = 'potros';
-    } else if (sectionId === 'sementales') {
-      intent = 'maquila';
-    } else if (sectionId === 'centro-reproductivo') {
-      intent = 'centro';
-    } else if (sectionId === 'videos') {
-      intent = 'video';
+    } else if (!intent) {
+      if (sectionId === 'potros') intent = 'potros';
+      else if (sectionId === 'sementales') intent = 'maquila';
+      else if (sectionId === 'centro-reproductivo') intent = 'centro';
+      else if (sectionId === 'videos') intent = 'video';
+      else intent = 'general';
     }
+    const itemName = link.getAttribute('data-wa-item') || (link.id === 'wa-builder-cta' ? ('wa_builder_' + activeTopic) : '');
     const ctaLabel = (link.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
-    trackEvent('whatsapp_click', {
+    const payload = {
       section_id: sectionId,
       intent: intent,
       cta_label: ctaLabel
-    });
+    };
+    if (itemName) {
+      payload.item_name = itemName;
+    }
+    trackEvent('whatsapp_click', payload);
   });
 })();

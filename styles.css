@@ -350,6 +350,10 @@ li {
   color: var(--color-accent);
 }
 
+.btn-full {
+  width: 100%;
+}
+
 .action-link {
   display: inline-flex;
   align-items: center;
@@ -416,6 +420,28 @@ li {
   max-width: 52ch;
   color: rgba(255, 255, 255, 0.92);
   margin: 0 0 22px;
+}
+
+.hero-subnote {
+  margin: 14px 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.hero-subnote a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hero-subnote a:hover {
+  color: #f5f5f4;
+  opacity: 0.88;
 }
 
 .hero-sentinel {
@@ -699,12 +725,6 @@ li {
   margin-bottom: 20px;
 }
 
-.gallery-three {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-
 .gallery-two {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -858,6 +878,10 @@ li {
   padding: clamp(24px, 4vw, 40px);
 }
 
+.form-panel-light {
+  background-color: #ffffff;
+}
+
 .form-panel h3 {
   margin-bottom: 6px;
 }
@@ -916,45 +940,6 @@ li {
   outline: none;
   border-color: var(--color-accent);
   box-shadow: 0 0 0 2px rgba(160, 33, 54, 0.16);
-}
-
-.field input[aria-invalid="true"],
-.field textarea[aria-invalid="true"] {
-  border-color: var(--color-error);
-}
-
-.field-error {
-  display: block;
-  min-height: 1.2em;
-  margin-top: 5px;
-  font-size: var(--text-sm);
-  color: var(--color-error);
-}
-
-.hp-field {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
-.form-status {
-  display: none;
-  margin-top: 16px;
-  padding: 14px 16px;
-  font-size: var(--text-sm);
-  border-left: 3px solid var(--color-ink);
-  background-color: #ffffff;
-}
-
-.form-status.is-visible {
-  display: block;
-}
-
-.form-status.is-error {
-  border-left-color: var(--color-error);
-  color: var(--color-error);
 }
 
 /* ---------- FAQ con divisores hairline ---------- */
@@ -1051,10 +1036,6 @@ li {
     grid-template-columns: 1fr 1fr;
   }
 
-  .gallery-three {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .nav-links {
     gap: 18px;
   }
@@ -1148,7 +1129,6 @@ li {
   }
 
   .foal-mosaic,
-  .gallery-three,
   .gallery-two,
   .arena-pair,
   .video-grid {
@@ -1161,7 +1141,8 @@ li {
 
   .segmented {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
+    max-width: 100%;
     width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -1179,6 +1160,7 @@ li {
   }
 
   .wa-segmented {
+    flex-wrap: nowrap;
     overflow-x: visible;
   }
 
@@ -1187,8 +1169,15 @@ li {
     padding-inline: 8px;
   }
 
+  .controls-row > div:not(.segmented),
   .search-input {
     width: 100%;
+  }
+
+  .site-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   /* Tablas -> bloques apilados con data-label (cero scroll horizontal) */
@@ -1255,14 +1244,6 @@ li {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* Móvil: filtros sin cortes, buscador a lo ancho y ligas del pie tocables */
-@media (max-width: 768px) {
-  .controls-row .segmented { flex-wrap: wrap; max-width: 100%; }
-  .controls-row > div:not(.segmented),
-  .search-input { width: 100%; }
-  .site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 /* ---------- Cuadrícula editorial de sementales (v8, sin cajas anidadas) ---------- */
