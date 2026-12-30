@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
 
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 
   <!-- Schema.org limpio: cero dirección exacta, cero geo, cero correo personal -->
   <script type="application/ld+json">
@@ -70,7 +70,7 @@
         "@id": "https://ranchodonardillo.mx/#webpage",
         "url": "https://ranchodonardillo.mx/",
         "name": "Rancho Don Ardillo | Cuarto de Milla y Reproducción Equina",
-        "dateModified": "2026-12-29",
+        "dateModified": "2026-12-30",
         "inLanguage": "es-MX",
         "about": { "@id": "https://ranchodonardillo.mx/#business" }
       },
@@ -276,13 +276,13 @@
       </div>
     </section>
 
-    <!-- Comparador de sementales (control segmentado conectado) -->
+    <!-- Comparador editorial de sementales con fotos reales y registros AQHA -->
     <section class="section" id="sementales">
       <div class="container">
         <div class="section-intro">
           <h2>Sementales para la temporada de marzo</h2>
           <p>
-            Compara los cuatro sementales confirmados del rancho y consulta disponibilidad de maquila o dosis directamente por WhatsApp.
+            Conoce los cuatro sementales confirmados del rancho, consulta sus registros AQHA y pide disponibilidad de maquila o dosis directamente por WhatsApp.
           </p>
         </div>
 
@@ -305,59 +305,146 @@
           </div>
         </div>
 
-        <table class="compare-table" aria-label="Comparativa de sementales de Rancho Don Ardillo">
-          <thead>
-            <tr>
-              <th scope="col">Semental</th>
-              <th scope="col">Cruce confirmado</th>
-              <th scope="col">Disciplina y estatus</th>
-              <th scope="col">Contacto</th>
-            </tr>
-          </thead>
-          <tbody id="stallion-tbody">
-            <tr>
-              <td data-label="Semental">
-                <span class="entity-name">IM Renato Dun It</span>
-                <span class="entity-sub">Línea Hollywood Dun It</span>
-              </td>
-              <td data-label="Cruce confirmado">Jose Osage × Hollywood Dun It</td>
-              <td data-label="Disciplina y estatus">Cala de caballo y rodeo · Semen congelado disponible</td>
-              <td data-label="Contacto"><a class="action-link" href="https://wa.me/524772665161?text=Hola%20Rancho%20Don%20Ardillo%2C%20quiero%20informes%20de%20IM%20Renato%20Dun%20It" target="_blank" rel="noopener noreferrer">Consultar →</a></td>
-            </tr>
-            <tr>
-              <td data-label="Semental">
-                <span class="entity-name">RSC Poco Casino</span>
-                <span class="entity-sub">Línea CJ Sugar</span>
-              </td>
-              <td data-label="Cruce confirmado">CJ Sugar × My Blue Wagon</td>
-              <td data-label="Disciplina y estatus">Líneas de rienda · Semen congelado disponible</td>
-              <td data-label="Contacto"><a class="action-link" href="https://wa.me/524772665161?text=Hola%20Rancho%20Don%20Ardillo%2C%20quiero%20informes%20de%20RSC%20Poco%20Casino" target="_blank" rel="noopener noreferrer">Consultar →</a></td>
-            </tr>
-            <tr>
-              <td data-label="Semental">
-                <span class="entity-name">SB Conejo Expréss</span>
-                <span class="entity-sub">Línea Tanqueray Gin</span>
-              </td>
-              <td data-label="Cruce confirmado">El Ausente × Tanqueray Gin</td>
-              <td data-label="Disciplina y estatus">Líneas de ganado · Semen congelado disponible</td>
-              <td data-label="Contacto"><a class="action-link" href="https://wa.me/524772665161?text=Hola%20Rancho%20Don%20Ardillo%2C%20quiero%20informes%20de%20SB%20Conejo%20Express" target="_blank" rel="noopener noreferrer">Consultar →</a></td>
-            </tr>
-            <tr>
-              <td data-label="Semental">
-                <span class="entity-name">IM Peter Pan</span>
-                <span class="entity-sub">Línea CJ Sugar</span>
-              </td>
-              <td data-label="Cruce confirmado">CJ Sugar × Shining Spark</td>
-              <td data-label="Disciplina y estatus">Líneas de rienda · Destacado en lazo doble y ranch sporting · Semen congelado disponible</td>
-              <td data-label="Contacto"><a class="action-link" href="https://wa.me/524772665161?text=Hola%20Rancho%20Don%20Ardillo%2C%20quiero%20informes%20de%20IM%20Peter%20Pan" target="_blank" rel="noopener noreferrer">Consultar →</a></td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="stallion-grid" id="stallion-grid" aria-label="Catálogo de sementales de Rancho Don Ardillo">
+          <article class="stallion-item">
+            <div class="editorial-frame ratio-landscape">
+              <img
+                src="assets/semental-im-renato-dun-it.webp?v=8"
+                alt="IM Renato Dun It, semental Cuarto de Milla dun de Rancho Don Ardillo"
+                width="960"
+                height="720"
+                loading="lazy"
+              >
+            </div>
+            <div class="stallion-body">
+              <h3 class="entity-name">IM Renato Dun It</h3>
+              <p class="entity-sub">Registro AQHA 5820594 · Dun 2017 · Línea Hollywood Dun It</p>
+              <dl class="stallion-meta">
+                <div>
+                  <dt>Cruce</dt>
+                  <dd>Jose Osage × Hollywood Dun It</dd>
+                </div>
+                <div>
+                  <dt>Disciplina y dosis</dt>
+                  <dd>Cala de caballo y rodeo. Semen congelado disponible.</dd>
+                </div>
+              </dl>
+              <div class="stallion-actions">
+                <button
+                  type="button"
+                  class="action-link action-link-muted"
+                  data-aqha-src="assets/registro-im-renato-dun-it.webp?v=8"
+                  data-aqha-title="Registro AQHA: IM Renato Dun It"
+                >Ver registro AQHA</button>
+                <a class="action-link" href="https://wa.me/524772665161?text=Hola%20Rancho%20Don%20Ardillo%2C%20quiero%20informes%20de%20IM%20Renato%20Dun%20It" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="stallion-item">
+            <div class="editorial-frame ratio-landscape">
+              <img
+                src="assets/semental-rsc-poco-casino.webp?v=8"
+                alt="RSC Poco Casino, semental Cuarto de Milla red roan en corral"
+                width="960"
+                height="720"
+                loading="lazy"
+              >
+            </div>
+            <div class="stallion-body">
+              <h3 class="entity-name">RSC Poco Casino</h3>
+              <p class="entity-sub">Registro AQHA 5870739 · Red Roan 2016 · Línea CJ Sugar</p>
+              <dl class="stallion-meta">
+                <div>
+                  <dt>Cruce</dt>
+                  <dd>CJ Sugar × My Blue Wagon</dd>
+                </div>
+                <div>
+                  <dt>Disciplina y dosis</dt>
+                  <dd>Líneas de rienda. Semen congelado disponible.</dd>
+                </div>
+              </dl>
+              <div class="stallion-actions">
+                <button
+                  type="button"
+                  class="action-link action-link-muted"
+                  data-aqha-src="assets/registro-rsc-poco-casino.webp?v=8"
+                  data-aqha-title="Registro AQHA: RSC Poco Casino"
+                >Ver registro AQHA</button>
+                <a class="action-link" href="https://wa.me/524772665161?text=Hola%20Rancho%20Don%20Ardillo%2C%20quiero%20informes%20de%20RSC%20Poco%20Casino" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="stallion-item">
+            <div class="editorial-frame ratio-landscape">
+              <img
+                src="assets/semental-sb-conejo-express.webp?v=8"
+                alt="SB Conejo Expréss, semental Cuarto de Milla bay de perfil en corral"
+                width="960"
+                height="720"
+                loading="lazy"
+              >
+            </div>
+            <div class="stallion-body">
+              <h3 class="entity-name">SB Conejo Expréss</h3>
+              <p class="entity-sub">Registro AQHA 5676642 · Bay 2015 · Línea Tanqueray Gin</p>
+              <dl class="stallion-meta">
+                <div>
+                  <dt>Cruce</dt>
+                  <dd>El Ausente × Tanqueray Gin</dd>
+                </div>
+                <div>
+                  <dt>Disciplina y dosis</dt>
+                  <dd>Líneas de ganado. Mejor caballo de México en Ranch Sorting 2022 (Cuarto de Milla). Semen congelado disponible.</dd>
+                </div>
+              </dl>
+              <div class="stallion-actions">
+                <button
+                  type="button"
+                  class="action-link action-link-muted"
+                  data-aqha-src="assets/registro-sb-conejo-express.webp?v=8"
+                  data-aqha-title="Registro AQHA: SB Conejo Expréss"
+                >Ver registro AQHA</button>
+                <a class="action-link" href="https://wa.me/524772665161?text=Hola%20Rancho%20Don%20Ardillo%2C%20quiero%20informes%20de%20SB%20Conejo%20Express" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="stallion-item">
+            <div class="editorial-frame ratio-landscape">
+              <img
+                src="assets/semental-im-peter-pan.webp?v=8"
+                alt="IM Peter Pan trabajando en pista de lazo doble"
+                width="960"
+                height="720"
+                loading="lazy"
+              >
+            </div>
+            <div class="stallion-body">
+              <h3 class="entity-name">IM Peter Pan</h3>
+              <p class="entity-sub">Línea CJ Sugar · Registro AQHA por confirmar</p>
+              <dl class="stallion-meta">
+                <div>
+                  <dt>Cruce</dt>
+                  <dd>CJ Sugar × Shining Spark</dd>
+                </div>
+                <div>
+                  <dt>Disciplina y dosis</dt>
+                  <dd>Líneas de rienda, destacado en lazo doble y Ranch Sorting. Semen congelado disponible.</dd>
+                </div>
+              </dl>
+              <div class="stallion-actions">
+                <a class="action-link" href="https://wa.me/524772665161?text=Hola%20Rancho%20Don%20Ardillo%2C%20quiero%20informes%20de%20IM%20Peter%20Pan" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp →</a>
+              </div>
+            </div>
+          </article>
+        </div>
         <div class="empty-state" id="stallion-empty" hidden>
           No encontramos sementales con ese filtro. Prueba limpiar la búsqueda.
         </div>
         <p class="table-note">
-          Semen congelado disponible de los 4 sementales. Solicita registro, ficha técnica y videos en pista de cada uno por WhatsApp.
+          Semen congelado disponible de los 4 sementales. Los registros AQHA se muestran con datos de propietario reservados por privacidad.
         </p>
       </div>
     </section>
@@ -796,7 +883,7 @@
           <strong>Rancho Don Ardillo</strong><br>
           Centro de Reproducción Equina Don Ardillo · Guanajuato y Jalisco, México
           <div class="footer-meta">
-            Última actualización: 29 de diciembre de 2026
+            Última actualización: 30 de diciembre de 2026
           </div>
         </div>
       </div>
@@ -813,12 +900,23 @@
     </div>
   </footer>
 
+  <dialog class="aqha-dialog" id="aqha-dialog" aria-labelledby="aqha-dialog-title">
+    <div class="aqha-dialog-head">
+      <h3 id="aqha-dialog-title">Registro AQHA</h3>
+      <button type="button" class="aqha-dialog-close" id="aqha-dialog-close" aria-label="Cerrar visor de registro">Cerrar</button>
+    </div>
+    <div class="aqha-dialog-body">
+      <img id="aqha-dialog-img" src="" alt="" loading="eager">
+    </div>
+    <p class="aqha-dialog-note">Propietario y domicilios reservados por privacidad.</p>
+  </dialog>
+
   <noscript>
     <style>
       .controls-row { display: none; }
       .site-header { background-color: #141413; }
     </style>
   </noscript>
-  <script src="app.js?v=7" defer></script>
+  <script src="app.js?v=8" defer></script>
 </body>
 </html>

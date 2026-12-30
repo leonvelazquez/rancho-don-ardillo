@@ -1,7 +1,8 @@
 /* ==========================================================================
-   Rancho Don Ardillo | Interactividad v4 (WhatsApp-first)
+   Rancho Don Ardillo | Interactividad v8 (WhatsApp-first + visor AQHA)
    Sin dependencias externas. Controles segmentados, header scroll state,
-   fachadas YouTube click-to-play y constructor instantáneo de WhatsApp.
+   cuadrícula de sementales con visor AQHA accesible, fachadas YouTube y
+   constructor instantáneo de WhatsApp.
    ========================================================================== */
 
 (function () {
@@ -14,33 +15,49 @@
       name: 'IM Renato Dun It',
       cross: 'Jose Osage × Hollywood Dun It',
       lineTags: ['hollywood-dun-it'],
-      lineLabel: 'Línea Hollywood Dun It',
-      availability: 'Cala de caballo y rodeo · Semen congelado disponible',
-      waText: 'Hola Rancho Don Ardillo, quiero informes de maquila o dosis de IM Renato Dun It.'
+      subtitle: 'Registro AQHA 5820594 · Dun 2017 · Línea Hollywood Dun It',
+      availability: 'Cala de caballo y rodeo. Semen congelado disponible.',
+      photo: 'assets/semental-im-renato-dun-it.webp?v=8',
+      alt: 'IM Renato Dun It, semental Cuarto de Milla dun de Rancho Don Ardillo',
+      aqhaSrc: 'assets/registro-im-renato-dun-it.webp?v=8',
+      aqhaTitle: 'Registro AQHA: IM Renato Dun It',
+      waText: 'Hola Rancho Don Ardillo, quiero informes de IM Renato Dun It'
     },
     {
       name: 'RSC Poco Casino',
       cross: 'CJ Sugar × My Blue Wagon',
       lineTags: ['cj-sugar'],
-      lineLabel: 'Línea CJ Sugar',
-      availability: 'Líneas de rienda · Semen congelado disponible',
-      waText: 'Hola Rancho Don Ardillo, quiero informes de maquila o dosis de RSC Poco Casino.'
+      subtitle: 'Registro AQHA 5870739 · Red Roan 2016 · Línea CJ Sugar',
+      availability: 'Líneas de rienda. Semen congelado disponible.',
+      photo: 'assets/semental-rsc-poco-casino.webp?v=8',
+      alt: 'RSC Poco Casino, semental Cuarto de Milla red roan en corral',
+      aqhaSrc: 'assets/registro-rsc-poco-casino.webp?v=8',
+      aqhaTitle: 'Registro AQHA: RSC Poco Casino',
+      waText: 'Hola Rancho Don Ardillo, quiero informes de RSC Poco Casino'
     },
     {
       name: 'SB Conejo Expréss',
       cross: 'El Ausente × Tanqueray Gin',
       lineTags: ['tanqueray-gin'],
-      lineLabel: 'Línea Tanqueray Gin',
-      availability: 'Líneas de ganado · Semen congelado disponible',
-      waText: 'Hola Rancho Don Ardillo, quiero informes de maquila o dosis de SB Conejo Expréss.'
+      subtitle: 'Registro AQHA 5676642 · Bay 2015 · Línea Tanqueray Gin',
+      availability: 'Líneas de ganado. Mejor caballo de México en Ranch Sorting 2022 (Cuarto de Milla). Semen congelado disponible.',
+      photo: 'assets/semental-sb-conejo-express.webp?v=8',
+      alt: 'SB Conejo Expréss, semental Cuarto de Milla bay de perfil en corral',
+      aqhaSrc: 'assets/registro-sb-conejo-express.webp?v=8',
+      aqhaTitle: 'Registro AQHA: SB Conejo Expréss',
+      waText: 'Hola Rancho Don Ardillo, quiero informes de SB Conejo Express'
     },
     {
       name: 'IM Peter Pan',
       cross: 'CJ Sugar × Shining Spark',
       lineTags: ['cj-sugar'],
-      lineLabel: 'Línea CJ Sugar',
-      availability: 'Líneas de rienda · Destacado en lazo doble y ranch sporting · Semen congelado disponible',
-      waText: 'Hola Rancho Don Ardillo, quiero informes de maquila o dosis de IM Peter Pan.'
+      subtitle: 'Línea CJ Sugar · Registro AQHA por confirmar',
+      availability: 'Líneas de rienda, destacado en lazo doble y Ranch Sorting. Semen congelado disponible.',
+      photo: 'assets/semental-im-peter-pan.webp?v=8',
+      alt: 'IM Peter Pan trabajando en pista de lazo doble',
+      aqhaSrc: '',
+      aqhaTitle: '',
+      waText: 'Hola Rancho Don Ardillo, quiero informes de IM Peter Pan'
     }
   ];
 
@@ -148,44 +165,51 @@
   }
 
   /* ---------- Comparador interactivo de sementales ---------- */
-  const stallionBody = document.getElementById('stallion-tbody');
+  const stallionGrid = document.getElementById('stallion-grid');
   const stallionEmpty = document.getElementById('stallion-empty');
   const stallionSearch = document.getElementById('stallion-search');
   const stallionFilterBtns = document.querySelectorAll('[data-stallion-filter]');
   let activeLineFilter = 'todos';
 
   function renderStallions() {
-    if (!stallionBody) return;
+    if (!stallionGrid) return;
     const query = (stallionSearch ? stallionSearch.value : '').trim().toLowerCase();
 
     const filtered = STALLIONS.filter(function (s) {
       const matchLine = activeLineFilter === 'todos' || s.lineTags.indexOf(activeLineFilter) !== -1;
-      const matchText = !query || (s.name + ' ' + s.cross + ' ' + s.lineLabel).toLowerCase().indexOf(query) !== -1;
+      const matchText = !query || (s.name + ' ' + s.cross + ' ' + s.subtitle + ' ' + s.availability).toLowerCase().indexOf(query) !== -1;
       return matchLine && matchText;
     });
 
     if (filtered.length === 0) {
-      stallionBody.innerHTML = '';
+      stallionGrid.innerHTML = '';
       if (stallionEmpty) stallionEmpty.hidden = false;
       return;
     }
 
     if (stallionEmpty) stallionEmpty.hidden = true;
-    stallionBody.innerHTML = filtered.map(function (s) {
+    stallionGrid.innerHTML = filtered.map(function (s) {
+      const aqhaBtn = s.aqhaSrc
+        ? '<button type="button" class="action-link action-link-muted" data-aqha-src="' + escapeHtml(s.aqhaSrc) + '" data-aqha-title="' + escapeHtml(s.aqhaTitle) + '">Ver registro AQHA</button>'
+        : '';
       return (
-        '<tr>' +
-          '<td data-label="Semental">' +
-            '<span class="entity-name">' + escapeHtml(s.name) + '</span>' +
-            '<span class="entity-sub">' + escapeHtml(s.lineLabel) + '</span>' +
-          '</td>' +
-          '<td data-label="Cruce confirmado">' + escapeHtml(s.cross) + '</td>' +
-          '<td data-label="Disciplina y estatus">' + escapeHtml(s.availability) + '</td>' +
-          '<td data-label="Contacto">' +
-            '<a class="action-link" href="' + waUrl(s.waText) + '" target="_blank" rel="noopener noreferrer">' +
-              'Consultar →' +
-            '</a>' +
-          '</td>' +
-        '</tr>'
+        '<article class="stallion-item">' +
+          '<div class="editorial-frame ratio-landscape">' +
+            '<img src="' + escapeHtml(s.photo) + '" alt="' + escapeHtml(s.alt) + '" width="960" height="720" loading="lazy">' +
+          '</div>' +
+          '<div class="stallion-body">' +
+            '<h3 class="entity-name">' + escapeHtml(s.name) + '</h3>' +
+            '<p class="entity-sub">' + escapeHtml(s.subtitle) + '</p>' +
+            '<dl class="stallion-meta">' +
+              '<div><dt>Cruce</dt><dd>' + escapeHtml(s.cross) + '</dd></div>' +
+              '<div><dt>Disciplina y dosis</dt><dd>' + escapeHtml(s.availability) + '</dd></div>' +
+            '</dl>' +
+            '<div class="stallion-actions">' +
+              aqhaBtn +
+              '<a class="action-link" href="' + waUrl(s.waText) + '" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp →</a>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
       );
     }).join('');
   }
@@ -205,6 +229,46 @@
   }
 
   renderStallions();
+
+  /* ---------- Visor accesible de Registro AQHA (<dialog>) ---------- */
+  const aqhaDialog = document.getElementById('aqha-dialog');
+  const aqhaDialogTitle = document.getElementById('aqha-dialog-title');
+  const aqhaDialogImg = document.getElementById('aqha-dialog-img');
+  const aqhaDialogClose = document.getElementById('aqha-dialog-close');
+
+  if (aqhaDialog && aqhaDialogImg) {
+    document.addEventListener('click', function (ev) {
+      const trigger = ev.target.closest ? ev.target.closest('[data-aqha-src]') : null;
+      if (!trigger) return;
+      const src = trigger.getAttribute('data-aqha-src');
+      const title = trigger.getAttribute('data-aqha-title') || 'Registro AQHA';
+      if (!src) return;
+      if (aqhaDialogTitle) aqhaDialogTitle.textContent = title;
+      aqhaDialogImg.src = src;
+      aqhaDialogImg.alt = title + ' (propietario y domicilios reservados por privacidad)';
+      if (typeof aqhaDialog.showModal === 'function') {
+        aqhaDialog.showModal();
+      } else {
+        aqhaDialog.setAttribute('open', 'open');
+      }
+    });
+
+    if (aqhaDialogClose) {
+      aqhaDialogClose.addEventListener('click', function () {
+        if (typeof aqhaDialog.close === 'function') {
+          aqhaDialog.close();
+        } else {
+          aqhaDialog.removeAttribute('open');
+        }
+      });
+    }
+
+    aqhaDialog.addEventListener('click', function (ev) {
+      if (ev.target === aqhaDialog && typeof aqhaDialog.close === 'function') {
+        aqhaDialog.close();
+      }
+    });
+  }
 
   /* ---------- Comparador interactivo de servicios ---------- */
   const serviceBody = document.getElementById('service-tbody');

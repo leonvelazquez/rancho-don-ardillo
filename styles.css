@@ -1264,3 +1264,205 @@ li {
   .search-input { width: 100%; }
   .site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* ---------- Cuadrícula editorial de sementales (v8, sin cajas anidadas) ---------- */
+.stallion-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-ink);
+}
+
+.stallion-item {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.stallion-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding-top: 18px;
+}
+
+.stallion-body .entity-name {
+  margin: 0;
+}
+
+.stallion-body .entity-sub {
+  margin: 4px 0 16px;
+}
+
+.stallion-meta {
+  margin: 0 0 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.stallion-meta > div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 12px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--color-border);
+  align-items: baseline;
+}
+
+.stallion-meta dt {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.stallion-meta dd {
+  margin: 0;
+  font-size: var(--text-body);
+  color: var(--color-ink);
+  line-height: 1.45;
+}
+
+.stallion-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 20px;
+  padding-top: 4px;
+}
+
+.action-link-muted {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 8px 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 180ms var(--ease-out);
+}
+
+.action-link-muted:hover {
+  color: var(--color-accent);
+}
+
+/* ---------- Visor accesible de certificados AQHA (<dialog>) ---------- */
+.aqha-dialog {
+  width: min(960px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: #ffffff;
+  color: var(--color-ink);
+  box-shadow: 0 24px 64px rgba(20, 20, 19, 0.28);
+  overflow: auto;
+}
+
+.aqha-dialog::backdrop {
+  background-color: rgba(20, 20, 19, 0.72);
+}
+
+.aqha-dialog-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.aqha-dialog-head h3 {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.aqha-dialog-close {
+  appearance: none;
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.aqha-dialog-close:hover {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: #ffffff;
+}
+
+.aqha-dialog-body {
+  padding: 14px 20px 8px;
+  background-color: var(--color-surface);
+}
+
+.aqha-dialog-body img {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 160px);
+  height: auto;
+  margin-inline: auto;
+  display: block;
+}
+
+.aqha-dialog-note {
+  margin: 0;
+  padding: 12px 20px 16px;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  background-color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .stallion-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .stallion-meta > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .stallion-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .aqha-dialog-head {
+    padding: 12px 14px;
+  }
+
+  .aqha-dialog-body {
+    padding: 10px 12px 6px;
+  }
+
+  .aqha-dialog-note {
+    padding: 10px 14px 14px;
+  }
+}
