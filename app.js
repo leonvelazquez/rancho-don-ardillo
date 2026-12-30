@@ -129,6 +129,13 @@
     });
   }
 
+  /* ---------- Analítica sin PII (GA4 eventos clave) ---------- */
+  function trackEvent(eventName, params) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, params || {});
+    }
+  }
+
   /* ---------- Header flotante: cambio de logo blanco -> rojo al hacer scroll ---------- */
   const header = document.getElementById('site-header');
   const sentinel = document.querySelector('.hero-sentinel');
@@ -220,6 +227,7 @@
       stallionFilterBtns.forEach(function (b) {
         b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
       });
+      trackEvent('stallion_filter', { filter_value: activeLineFilter });
       renderStallions();
     });
   });
@@ -246,6 +254,9 @@
       if (aqhaDialogTitle) aqhaDialogTitle.textContent = title;
       aqhaDialogImg.src = src;
       aqhaDialogImg.alt = title + ' (propietario y domicilios reservados por privacidad)';
+      trackEvent('aqha_certificate_view', {
+        stallion_name: title.replace(/^Registro AQHA:\s*/i, '')
+      });
       if (typeof aqhaDialog.showModal === 'function') {
         aqhaDialog.showModal();
       } else {
@@ -307,6 +318,7 @@
       serviceFilterBtns.forEach(function (b) {
         b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
       });
+      trackEvent('service_filter', { filter_value: activeServiceMode });
       renderServices();
     });
   });
@@ -319,6 +331,7 @@
       const ytId = btn.getAttribute('data-yt-id');
       const title = btn.getAttribute('data-yt-title') || 'Video de Rancho Don Ardillo';
       if (!ytId) return;
+      trackEvent('video_play_click', { video_id: ytId, video_title: title });
       const container = btn.parentElement;
       if (!container) return;
 
@@ -370,4 +383,30 @@
   if (waEstado) waEstado.addEventListener('input', updateWaBuilderLink);
   if (waDetalle) waDetalle.addEventListener('input', updateWaBuilderLink);
   updateWaBuilderLink();
+
+  /* ---------- Tracking delegado de clics a WhatsApp (sin PII) ---------- */
+  document.addEventListener('click', function (ev) {
+    const link = ev.target.closest ? ev.target.closest('a[href^="https://wa.me/"]') : null;
+    if (!link) return;
+    const section = link.closest('section, header, footer');
+    const sectionId = (section && section.id) ? section.id : (section ? section.tagName.toLowerCase() : 'page');
+    let intent = 'general';
+    if (link.id === 'wa-builder-cta') {
+      intent = activeTopic;
+    } else if (sectionId === 'potros') {
+      intent = 'potros';
+    } else if (sectionId === 'sementales') {
+      intent = 'maquila';
+    } else if (sectionId === 'centro-reproductivo') {
+      intent = 'centro';
+    } else if (sectionId === 'videos') {
+      intent = 'video';
+    }
+    const ctaLabel = (link.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    trackEvent('whatsapp_click', {
+      section_id: sectionId,
+      intent: intent,
+      cta_label: ctaLabel
+    });
+  });
 })();
