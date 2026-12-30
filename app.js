@@ -102,7 +102,7 @@
       mode: 'envio',
       modeLabel: 'Envío en termo criogénico',
       detail: 'Despacho de dosis congeladas en termo criogénico.',
-      logistics: 'Confirmar cobertura por estado y logística de envío.'
+      logistics: 'Envíos a todo México con termo de transporte propio. Coordinar fecha y destino.'
     },
     {
       name: 'Trabajo con sementales',
