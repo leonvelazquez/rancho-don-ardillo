@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Rancho Don Ardillo | Interactividad v8 (WhatsApp-first + visor AQHA)
+   Rancho Don Ardillo | Interactividad v9 (WhatsApp-first + visor AQHA)
    Sin dependencias externas. Controles segmentados, header scroll state,
    cuadrícula de sementales con visor AQHA accesible, fachadas YouTube y
    constructor instantáneo de WhatsApp.
@@ -13,7 +13,7 @@
   const STALLIONS = [
     {
       name: 'IM Renato Dun It',
-      cross: 'Jose Osage × Hollywood Dun It',
+      cross: 'Jose Osage × JE Two Hollywood',
       lineTags: ['hollywood-dun-it'],
       subtitle: 'Registro AQHA 5820594 · Dun 2017 · Línea Hollywood Dun It',
       availability: 'Cala de caballo y rodeo. Semen congelado disponible.',
@@ -25,7 +25,7 @@
     },
     {
       name: 'RSC Poco Casino',
-      cross: 'CJ Sugar × My Blue Wagon',
+      cross: 'WCR Poco Bar Wimp EE × Kros Classy Casino',
       lineTags: ['cj-sugar'],
       subtitle: 'Registro AQHA 5870739 · Red Roan 2016 · Línea CJ Sugar',
       availability: 'Líneas de rienda. Semen congelado disponible.',
@@ -37,7 +37,7 @@
     },
     {
       name: 'SB Conejo Expréss',
-      cross: 'El Ausente × Tanqueray Gin',
+      cross: 'JE Blue Express × Lajitas Six Gin',
       lineTags: ['tanqueray-gin'],
       subtitle: 'Registro AQHA 5676642 · Bay 2015 · Línea Tanqueray Gin',
       availability: 'Líneas de ganado. Mejor caballo de México en Ranch Sorting 2022 (Cuarto de Milla). Semen congelado disponible.',
@@ -49,14 +49,14 @@
     },
     {
       name: 'IM Peter Pan',
-      cross: 'CJ Sugar × Shining Spark',
+      cross: 'WCR Poco Bar Wimp EE × SB Smokin Shiners',
       lineTags: ['cj-sugar'],
-      subtitle: 'Línea CJ Sugar · Registro AQHA por confirmar',
+      subtitle: 'Registro AQHA 5961858 · Bay 2019 · Líneas CJ Sugar y Shining Spark',
       availability: 'Líneas de rienda, destacado en lazo doble y Ranch Sorting. Semen congelado disponible.',
       photo: 'assets/semental-im-peter-pan.webp?v=8',
       alt: 'IM Peter Pan trabajando en pista de lazo doble',
-      aqhaSrc: '',
-      aqhaTitle: '',
+      aqhaSrc: 'assets/registro-im-peter-pan.webp?v=9',
+      aqhaTitle: 'Registro AQHA: IM Peter Pan',
       waText: 'Hola Rancho Don Ardillo, quiero informes de IM Peter Pan'
     }
   ];
@@ -201,7 +201,7 @@
             '<h3 class="entity-name">' + escapeHtml(s.name) + '</h3>' +
             '<p class="entity-sub">' + escapeHtml(s.subtitle) + '</p>' +
             '<dl class="stallion-meta">' +
-              '<div><dt>Cruce</dt><dd>' + escapeHtml(s.cross) + '</dd></div>' +
+              '<div><dt>Padres (AQHA)</dt><dd>' + escapeHtml(s.cross) + '</dd></div>' +
               '<div><dt>Disciplina y dosis</dt><dd>' + escapeHtml(s.availability) + '</dd></div>' +
             '</dl>' +
             '<div class="stallion-actions">' +
