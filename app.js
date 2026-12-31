@@ -365,6 +365,8 @@
     if (estadoVal) parts.push('Estado: ' + estadoVal + '.');
     if (detalleVal) parts.push('Detalle: ' + detalleVal);
     waCta.setAttribute('href', waUrl(parts.join(' ')));
+    waCta.setAttribute('data-wa-intent', activeTopic);
+    waCta.setAttribute('data-wa-item', 'wa_builder_' + activeTopic);
   }
 
   waTopicBtns.forEach(function (btn) {
